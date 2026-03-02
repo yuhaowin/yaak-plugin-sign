@@ -1,47 +1,46 @@
-import {faker} from '@faker-js/faker';
-import {PluginDefinition} from '@yaakapp/api';
-
-const modules = [
-  "airline",
-  "animal",
-  "color",
-  "commerce",
-  "company",
-  "database",
-  "date",
-  "finance",
-  "git",
-  "hacker",
-  "image",
-  "internet",
-  "location",
-  "lorem",
-  "person",
-  "music",
-  "number",
-  "phone",
-  "science",
-  "string",
-  "system",
-  "vehicle",
-  "word",
-];
+import { createHash } from 'node:crypto';
+import { PluginDefinition } from '@yaakapp/api';
 
 export const plugin: PluginDefinition = {
-  templateFunctions: modules.flatMap(name => {
-    // @ts-ignore
-    const module = faker[name];
-    return Object.keys(module).filter(n => n !== 'faker').map(functionName => ({
-      name: ['faker', name, functionName].join('.'),
-      args: [],
-      async onRender(_ctx, _args) {
-        const fakerFunction = module[functionName];
-        const result = fakerFunction();
-        if (typeof result !== 'string') {
-          return JSON.stringify(result);
-        }
-        return result;
+  templateFunctions: [
+    {
+      name: 'sign.signature',
+      description: 'Generate SHA1 signature from appid, timestamp, nonce, and secret',
+      args: [
+        {
+          type: 'text',
+          name: 'appid',
+          label: 'App ID',
+          placeholder: 'Enter appid',
+        },
+        {
+          type: 'text',
+          name: 'timestamp',
+          label: 'Timestamp',
+          placeholder: 'Enter timestamp',
+        },
+        {
+          type: 'text',
+          name: 'nonce',
+          label: 'Nonce',
+          placeholder: 'Enter nonce',
+        },
+        {
+          type: 'text',
+          name: 'secret',
+          label: 'Secret',
+          placeholder: 'Enter secret key',
+          password: true,
+        },
+      ],
+      async onRender(_ctx, args) {
+        const appid = String(args.values.appid ?? '');
+        const timestamp = String(args.values.timestamp ?? '');
+        const nonce = String(args.values.nonce ?? '');
+        const secret = String(args.values.secret ?? '');
+        const str = `appid=${appid}&nonce=${nonce}&secret=${secret}&timestamp=${timestamp}`;
+        return createHash('sha1').update(str).digest('hex');
       },
-    }));
-  }),
+    },
+  ],
 };

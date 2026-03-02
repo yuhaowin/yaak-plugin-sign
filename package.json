@@ -1,7 +1,7 @@
 {
-  "name": "@yaak/faker",
-  "displayName": "Faker",
-  "description": "A template tag to generate fake data using FakerJS",
+  "name": "@yaak/sign",
+  "displayName": "Sign",
+  "description": "A template tag to generate SHA1 signature from appid, timestamp, nonce, and secret",
   "private": true,
   "version": "1.0.0",
   "repository": "https://github.com/mountain-loop/yaak-plugin-faker",
@@ -17,7 +17,6 @@
     "vitest": "3.0.5"
   },
   "dependencies": {
-    "@faker-js/faker": "^9.8.0",
     "@yaakapp/api": "^0.6.4"
   }
 }
