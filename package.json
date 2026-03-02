@@ -4,12 +4,12 @@
   "description": "A template tag to generate SHA1 signature from appid, timestamp, nonce, and secret",
   "private": true,
   "version": "1.2.0",
-  "repository": "https://github.com/mountain-loop/yaak-plugin-faker",
+  "repository": "https://github.com/yuhaowin/yaak-plugin-sign",
   "scripts": {
     "build": "yaakcli build",
     "dev": "yaakcli dev"
   },
-  "homepage": "https://github.com/mountain-loop/yaak-plugin-faker",
+  "homepage": "https://github.com/yuhaowin/yaak-plugin-sign",
   "devDependencies": {
     "@types/node": "^20.14.9",
     "@yaakapp/cli": "^0.2.6",
