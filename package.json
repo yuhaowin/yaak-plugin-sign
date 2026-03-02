@@ -1,5 +1,5 @@
 {
-  "name": "@yaak/sign",
+  "name": "@yuhaowin/sign",
   "displayName": "Sign",
   "description": "A template tag to generate SHA1 signature from appid, timestamp, nonce, and secret",
   "private": true,
